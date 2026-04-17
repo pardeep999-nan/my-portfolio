@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pardeep Rathore | Portfolio</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --neon-red: #ff0055;
+            --neon-glow: rgba(255, 0, 85, 0.6);
+            --bg-dark: #080808;
+            --card-bg: #111111;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--bg-dark); color: #fff; overflow-x: hidden; line-height: 1.6; }
+
+        /* Navigation */
+        nav {
+            padding: 1.5rem 10%; display: flex; justify-content: space-between; align-items: center;
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+            background: rgba(8, 8, 8, 0.9); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .logo { font-weight: 900; font-size: 1.5rem; letter-spacing: 2px; text-decoration: none; color: #fff; }
+        .logo span { color: var(--neon-red); }
+        .nav-links a { color: #fff; text-decoration: none; margin-left: 2rem; font-size: 0.9rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--neon-red); }
+
+        /* Hero Section */
+        .hero { height: 100vh; display: flex; align-items: center; justify-content: space-between; padding: 0 10%; gap: 50px; }
+        .hero-content { max-width: 700px; }
+        .hero-content h1 { font-size: clamp(3.5rem, 8vw, 6rem); line-height: 0.9; margin-bottom: 20px; font-weight: 900; text-transform: uppercase; }
+        .hero-content h1 span { color: var(--neon-red); text-shadow: 0 0 30px var(--neon-glow); }
+        .role-text { font-family: 'JetBrains Mono'; color: var(--neon-red); font-size: 1.3rem; margin-bottom: 20px; display: block; }
+
+        /* Image Blob Styling */
+        .hero-img-container { position: relative; width: 450px; height: 450px; display: flex; justify-content: center; align-items: center; }
+        .blob-shape { 
+            position: absolute; width: 110%; height: 110%; background: var(--neon-red); 
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; filter: blur(50px); opacity: 0.4; 
+            animation: morph 8s linear infinite alternate; 
+        }
+        .img-box { 
+            position: relative; width: 100%; height: 100%; overflow: hidden; 
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; border: 5px solid var(--neon-red); 
+            box-shadow: 0 0 50px var(--neon-glow); animation: morph 8s linear infinite alternate; background: #1a1a1a; 
+        }
+        .img-box img { width: 100%; height: 100%; object-fit: cover; }
+
+        @keyframes morph { 0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; } 100% { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; } }
+
+        /* Buttons */
+        .btn-box { margin-top: 40px; display: flex; gap: 20px; }
+        .btn { padding: 15px 35px; background: var(--neon-red); color: #fff; text-decoration: none; font-weight: 700; border-radius: 8px; box-shadow: 0 0 20px var(--neon-glow); transition: 0.3s; text-transform: uppercase; font-size: 0.9rem; border: none; cursor: pointer; }
+        .btn:hover { transform: translateY(-5px); box-shadow: 0 0 40px var(--neon-red); }
+        .btn-outline { background: transparent; border: 2px solid var(--neon-red); }
+
+        /* Common Section Styling */
+        .section { padding: 120px 10%; border-top: 1px solid #1a1a1a; }
+        .section-title { font-size: 3.5rem; margin-bottom: 60px; font-weight: 900; text-align: center; text-transform: uppercase; }
+        .section-title span { color: var(--neon-red); }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card { background: var(--card-bg); padding: 40px; border-radius: 20px; border-bottom: 4px solid var(--neon-red); transition: 0.4s; }
+        .card:hover { transform: translateY(-10px); background: #181818; border-color: #fff; }
+        .card h3 { color: var(--neon-red); margin-bottom: 15px; font-size: 1.5rem; }
+
+        /* Skills Progress Bar */
+        .skill-item { margin-bottom: 25px; }
+        .skill-info { display: flex; justify-content: space-between; margin-bottom: 8px; font-family: 'JetBrains Mono'; }
+        .progress-line { width: 100%; height: 10px; background: #222; border-radius: 10px; position: relative; }
+        .progress-line span { height: 100%; background: var(--neon-red); position: absolute; border-radius: 10px; box-shadow: 0 0 10px var(--neon-red); }
+
+        /* Timeline */
+        .timeline { border-left: 2px solid var(--neon-red); padding-left: 30px; margin-left: 20px; max-width: 800px; margin: 0 auto; }
+        .timeline-item { position: relative; margin-bottom: 50px; }
+        .timeline-item::before { content: ''; position: absolute; width: 16px; height: 16px; background: var(--neon-red); left: -39px; top: 8px; border-radius: 50%; box-shadow: 0 0 10px var(--neon-red); }
+        .timeline-item h4 { color: var(--neon-red); font-size: 1.2rem; }
+        .timeline-item span { color: #555; font-size: 0.9rem; display: block; margin-bottom: 10px; }
+
+        /* FAQ Section */
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        .faq-item { background: #111; margin-bottom: 15px; border-radius: 10px; padding: 20px; cursor: pointer; transition: 0.3s; }
+        .faq-item:hover { background: #181818; }
+        .faq-item h5 { color: var(--neon-red); font-size: 1.1rem; margin-bottom: 5px; }
+
+        footer { padding: 80px 10%; text-align: center; border-top: 1px solid #1a1a1a; background: #050505; }
+        .social-links { margin-top: 30px; display: flex; justify-content: center; gap: 30px; }
+        .social-links a { color: #fff; text-decoration: none; font-size: 1.2rem; transition: 0.3s; }
+        .social-links a:hover { color: var(--neon-red); }
+
+        @media (max-width: 1100px) {
+            .hero { flex-direction: column-reverse; text-align: center; height: auto; padding-top: 150px; padding-bottom: 100px; }
+            .hero-img-container { width: 300px; height: 300px; }
+            .section-title { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">PARDEEP<span>.R</span></a>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="role-text">// FRONTEND DEVELOPER & AI STUDENT</span>
+            <h1>PARDEEP <br><span>RATHORE</span></h1>
+            <p>I build high-performance digital solutions that bridge the gap between Artificial Intelligence and modern Web Design. Based in Karachi, Pakistan.</p>
+            <div class="btn-box">
+                <a href="#projects" class="btn">View Work</a>
+                <a href="mailto:rathorepardeep.n@gmail.com" class="btn btn-outline">Let's Talk</a>
+            </div>
+        </div>
+        <div class="hero-img-container">
+            <div class="blob-shape"></div>
+            <div class="img-box"><img src="profile.jpg" alt="Pardeep Rathore"></div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION (NEW) -->
+    <section class="section" id="skills">
+        <h2 class="section-title">Technical <span>Expertise</span></h2>
+        <div class="grid">
+            <div style="padding: 20px;">
+                <div class="skill-item">
+                    <div class="skill-info"><span>HTML / CSS</span><span>95%</span></div>
+                    <div class="progress-line"><span style="width: 95%;"></span></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info"><span>JavaScript</span><span>80%</span></div>
+                    <div class="progress-line"><span style="width: 80%;"></span></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info"><span>C Language</span><span>85%</span></div>
+                    <div class="progress-line"><span style="width: 85%;"></span></div>
+                </div>
+            </div>
+            <div style="padding: 20px;">
+                <div class="skill-item">
+                    <div class="skill-info"><span>Python (AI)</span><span>75%</span></div>
+                    <div class="progress-line"><span style="width: 75%;"></span></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info"><span>MS Excel / Office</span><span>90%</span></div>
+                    <div class="progress-line"><span style="width: 90%;"></span></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info"><span>UI/UX Design</span><span>88%</span></div>
+                    <div class="progress-line"><span style="width: 88%;"></span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section class="section" id="projects">
+        <h2 class="section-title">Selected <span>Work</span></h2>
+        <div class="grid">
+            <div class="card"><h3>AI Dashboard</h3><p>A smart monitoring tool for data science students built with modern UI.</p></div>
+            <div class="card"><h3>Neon Portfolio</h3><p>The premium cyberpunk interface you are currently interacting with.</p></div>
+            <div class="card"><h3>E-Commerce Concept</h3><p>A high-end luxury shopping interface with smooth transitions.</p></div>
+        </div>
+    </section>
+
+    <!-- EDUCATION TIMELINE (NEW) -->
+    <section class="section">
+        <h2 class="section-title">My <span>Journey</span></h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h4>BS Artificial Intelligence</h4>
+                <span>BBSUL Karachi | 2024 - Present</span>
+                <p>Developing deep technical knowledge in Machine Learning, neural networks, and algorithmic logic.</p>
+            </div>
+            <div class="timeline-item">
+                <h4>Web Development Bootcamp</h4>
+                <span>Self-Taught & Certification | 2023</span>
+                <p>Mastering Frontend technologies and creating responsive user experiences.</p>
+            </div>
+            <div class="timeline-item">
+                <h4>Intermediate (Pre-Engineering)</h4>
+                <span>Graduated 2022</span>
+                <p>Strong mathematical foundation that fuels my passion for AI and problem-solving.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="section" id="services">
+        <h2 class="section-title">Specialized <span>Services</span></h2>
+        <div class="grid">
+            <div class="card"><h3>Responsive Design</h3><p>Crafting websites that work flawlessly on mobile, tablet, and desktop.</p></div>
+            <div class="card"><h3>AI Strategy</h3><p>Advising on how to integrate smart automation into business workflows.</p></div>
+            <div class="card"><h3>Data Automation</h3><p>Using Excel and Python to streamline complex data processing tasks.</p></div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION (NEW) -->
+    <section class="section">
+        <h2 class="section-title">Common <span>Questions</span></h2>
+        <div class="faq-container">
+            <div class="faq-item"><h5>Available for freelance?</h5><p>Yes, I am currently accepting new web and AI-related projects.</p></div>
+            <div class="faq-item"><h5>What is your tech stack?</h5><p>I primarily work with HTML, CSS, JavaScript, Python, and C Language.</p></div>
+            <div class="faq-item"><h5>Where are you located?</h5><p>I am based in Karachi, Pakistan, but I work with clients worldwide.</p></div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <h3 style="font-size: 2rem;">Ready to build something <span>Extraordinary?</span></h3>
+        <p style="margin-top: 10px; color: #555;">rathorepardeep.n@gmail.com | 0341 2523526</p>
+        <div class="social-links">
+            <a href="#">GitHub</a>
+            <a href="#">LinkedIn</a>
+            <a href="#">Twitter</a>
+        </div>
+        <p style="margin-top: 50px; font-size: 0.8rem; color: #333;">&copy; 2025 Pardeep Rathore. Built with Neon & Logic.</p>
+    </footer>
+
+</body>
+</html>
